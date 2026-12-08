@@ -1,0 +1,166 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analysis Result | Phishing Email Detector{% endblock %}
+
+{% block content %}
+
+<section class="result-section">
+
+    <h1>Email Analysis Report</h1>
+
+    <div class="result-card">
+
+        <h2>Final Risk Assessment</h2>
+
+        <div class="risk-score">
+            {{ result.final_analysis.risk_score }}%
+        </div>
+
+        <div class="verdict {{ result.final_analysis.severity }}">
+            {{ result.final_analysis.verdict }}
+        </div>
+
+        <p class="description">
+            This result is an automated risk assessment,
+            not a guarantee that the email is safe or malicious.
+        </p>
+
+    </div>
+
+    <div class="details-card">
+
+        <h2>Email Information</h2>
+
+        <p><strong>Sender:</strong> {{ sender }}</p>
+        <p><strong>Subject:</strong> {{ subject }}</p>
+
+    </div>
+
+    <div class="details-card">
+
+        <h2>Detection Breakdown</h2>
+
+        <p>
+            <strong>Rule-Based Score:</strong>
+            {{ result.final_analysis.rule_score }}%
+        </p>
+
+        <p>
+            <strong>Machine Learning Score:</strong>
+            {{ result.final_analysis.ml_score }}%
+        </p>
+
+        <p>
+            <strong>ML Prediction:</strong>
+            {{ result.ml_analysis.prediction }}
+        </p>
+
+        <p>
+            <strong>ML Phishing Probability:</strong>
+            {{ result.ml_analysis.phishing_probability }}%
+        </p>
+
+    </div>
+
+    <div class="details-card">
+
+        <h2>Sender Analysis</h2>
+
+        <p>
+            <strong>Sender Domain:</strong>
+            {{ result.sender_analysis.domain or "Unavailable" }}
+        </p>
+
+        {% if result.sender_analysis.findings %}
+            <ul>
+                {% for finding in result.sender_analysis.findings %}
+                    <li>{{ finding }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No suspicious sender indicators detected.</p>
+        {% endif %}
+
+    </div>
+
+    <div class="details-card">
+
+        <h2>Rule-Based Findings</h2>
+
+        {% if result.rule_analysis.findings %}
+            <ul>
+                {% for finding in result.rule_analysis.findings %}
+                    <li>{{ finding }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No suspicious rule-based indicators detected.</p>
+        {% endif %}
+
+    </div>
+
+    <div class="details-card">
+
+        <h2>URL Analysis</h2>
+
+        {% if result.rule_analysis.urls %}
+
+            {% for url in result.rule_analysis.urls %}
+
+                <div class="url-item">
+
+                    <p><strong>URL:</strong> {{ url.url }}</p>
+
+                    <p>
+                        <strong>Risk Score:</strong>
+                        {{ url.risk_score }}%
+                    </p>
+
+                    {% for finding in url.findings %}
+                        <p class="finding">{{ finding }}</p>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+            <p>No URLs were detected in this email.</p>
+        {% endif %}
+
+    </div>
+
+    <div class="details-card">
+
+        <h2>Security Recommendations</h2>
+
+        {% if result.recommendations %}
+
+            <ul>
+                {% for recommendation in result.recommendations %}
+                    <li>{{ recommendation }}</li>
+                {% endfor %}
+            </ul>
+
+        {% else %}
+            <p>No recommendations available.</p>
+        {% endif %}
+
+    </div>
+
+    <div class="report-actions">
+
+        <a href="{{ url_for('main.download_report') }}" class="back-btn">
+            Download PDF Report
+        </a>
+
+        <a href="{{ url_for('main.home') }}" class="back-btn">
+            Analyze Another Email
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

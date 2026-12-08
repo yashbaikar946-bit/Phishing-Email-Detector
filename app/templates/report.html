@@ -1,0 +1,112 @@
+
+{% extends "base.html" %}
+
+{% block title %}Detailed Report | Phishing Email Detector{% endblock %}
+
+{% block content %}
+
+<section class="report-section">
+
+    <h1>Detailed Analysis Report</h1>
+
+    <div class="details-card">
+
+        <h2>Analysis Information</h2>
+
+        <p><strong>Analysis ID:</strong> {{ record.id }}</p>
+        <p><strong>Sender:</strong> {{ record.sender_email }}</p>
+        <p><strong>Subject:</strong> {{ record.subject }}</p>
+        <p><strong>Analysis Date:</strong> {{ record.analyzed_at }}</p>
+
+    </div>
+
+    <div class="result-card">
+
+        <h2>Risk Assessment</h2>
+
+        <div class="risk-score">
+            {{ record.risk_score }}%
+        </div>
+
+        <div class="verdict-label">
+            {{ record.verdict }}
+        </div>
+
+    </div>
+
+    <div class="details-card">
+
+        <h2>Detection Scores</h2>
+
+        <p>
+            <strong>Rule-Based Score:</strong>
+            {{ record.rule_score }}%
+        </p>
+
+        <p>
+            <strong>Machine Learning Score:</strong>
+            {{ record.ml_score }}%
+        </p>
+
+    </div>
+
+    <div class="details-card">
+
+        <h2>Detection Indicators</h2>
+
+        {% if record.indicators %}
+
+            {% set indicators = record.indicators | from_json %}
+
+            <h3>Sender Analysis</h3>
+
+            {% if indicators.sender.findings %}
+                <ul>
+                    {% for finding in indicators.sender.findings %}
+                        <li>{{ finding }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No suspicious sender indicators recorded.</p>
+            {% endif %}
+
+            <h3>Rule-Based Findings</h3>
+
+            {% if indicators.rules %}
+                <ul>
+                    {% for finding in indicators.rules %}
+                        <li>{{ finding }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No suspicious rule-based indicators recorded.</p>
+            {% endif %}
+
+            <h3>URL Findings</h3>
+
+            {% if indicators.urls %}
+                {% for url in indicators.urls %}
+                    <p><strong>URL:</strong> {{ url.url }}</p>
+                    <p><strong>Risk:</strong> {{ url.risk_score }}%</p>
+
+                    {% for finding in url.findings %}
+                        <p>{{ finding }}</p>
+                    {% endfor %}
+                {% endfor %}
+            {% else %}
+                <p>No URL indicators recorded.</p>
+            {% endif %}
+
+        {% else %}
+            <p>No additional indicators available.</p>
+        {% endif %}
+
+    </div>
+
+    <a href="{{ url_for('main.history') }}" class="back-btn">
+        Back to History
+    </a>
+
+</section>
+
+{% endblock %}

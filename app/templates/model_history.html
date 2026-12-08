@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block title %}Model Training History{% endblock %}
+
+{% block content %}
+
+<section class="history-section">
+
+    <h1>Model Training History</h1>
+
+    <p class="description">
+        View machine learning model training records.
+    </p>
+
+    {% if records %}
+
+    <div class="table-container">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Model Name</th>
+                    <th>Version</th>
+                    <th>Accuracy</th>
+                    <th>Training Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.id }}</td>
+                    <td>{{ record.model_name }}</td>
+                    <td>{{ record.model_version }}</td>
+                    <td>{{ record.accuracy }}%</td>
+                    <td>{{ record.trained_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <h2>No Training Records</h2>
+        <p>Model training information will appear here.</p>
+    </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('main.home') }}" class="back-btn">
+        Back to Dashboard
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analysis History | Phishing Email Detector{% endblock %}
+
+{% block content %}
+
+<section class="history-section">
+
+    <h1>Analysis History</h1>
+
+    <p class="description">
+        View previously analyzed emails and their risk assessments.
+    </p>
+
+    {% if records %}
+
+    <div class="table-container">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Sender</th>
+                    <th>Subject</th>
+                    <th>Risk Score</th>
+                    <th>Verdict</th>
+                    <th>Date</th>
+                    <th>Report</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+                    <td>{{ record.id }}</td>
+                    <td>{{ record.sender_email }}</td>
+                    <td>{{ record.subject }}</td>
+                    <td>{{ record.risk_score }}%</td>
+
+                    <td>
+                        <span class="verdict-label">
+                            {{ record.verdict }}
+                        </span>
+                    </td>
+
+                    <td>{{ record.analyzed_at }}</td>
+
+                    <td>
+                        <a href="{{ url_for('main.report', analysis_id=record.id) }}">
+                            View Report
+                        </a>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <h2>No Analysis History</h2>
+            <p>Analyzed emails will appear here.</p>
+            <a href="{{ url_for('main.home') }}" class="back-btn">
+                Analyze Email
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

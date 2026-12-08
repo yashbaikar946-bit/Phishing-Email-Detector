@@ -1,0 +1,107 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Phishing Email Detector{% endblock %}
+
+{% block content %}
+
+<section class="admin-dashboard">
+
+    <section class="hero">
+        <h1>Admin Dashboard</h1>
+
+        <p>
+            Welcome, {{ session.get("admin_username", "Administrator") }}.
+            Manage and monitor phishing email analysis records.
+        </p>
+
+        <div class="report-actions">
+            <a href="{{ url_for('main.admin_logout') }}" class="back-btn">
+                Logout
+            </a>
+        </div>
+    </section>
+
+    <section class="dashboard-stats">
+
+        <div class="stat-card">
+            <h3>Total Analyses</h3>
+            <p>{{ total_analyses }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>High Risk Emails</h3>
+            <p>{{ high_risk_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Suspicious Emails</h3>
+            <p>{{ suspicious_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Low Risk Emails</h3>
+            <p>{{ low_risk_count }}</p>
+        </div>
+
+    </section>
+
+    <section class="details-card">
+
+        <h2>Machine Learning Model Information</h2>
+
+        {% if model_info %}
+
+            <div class="detail-row">
+                <strong>Model Name:</strong>
+                <span>{{ model_info.model_name }}</span>
+            </div>
+
+            <div class="detail-row">
+                <strong>Model Version:</strong>
+                <span>{{ model_info.model_version }}</span>
+            </div>
+
+            <div class="detail-row">
+                <strong>Model Accuracy:</strong>
+                <span>{{ model_info.accuracy }}%</span>
+            </div>
+
+            <div class="detail-row">
+                <strong>Training Date:</strong>
+                <span>{{ model_info.trained_at }}</span>
+            </div>
+
+        {% else %}
+
+            <p>No model training information available.</p>
+
+        {% endif %}
+
+    </section>
+
+    <section class="details-card">
+
+        <h2>Admin Management</h2>
+
+        <div class="report-actions">
+
+            <a href="{{ url_for('main.history') }}" class="back-btn">
+                View Analysis History
+            </a>
+
+            <a href="{{ url_for('main.model_history') }}" class="back-btn">
+                View Model History
+            </a>
+
+            <a href="{{ url_for('main.home') }}" class="back-btn">
+                Back to Website
+            </a>
+
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}

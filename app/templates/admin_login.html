@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Login | Phishing Email Detector{% endblock %}
+
+{% block content %}
+
+<section class="analysis-card">
+
+    <h2>Admin Login</h2>
+
+    <p class="description">
+        Sign in to access the administrator dashboard.
+    </p>
+
+    <form action="{{ url_for('main.admin_login') }}" method="POST">
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter admin username"
+                required
+                autocomplete="username"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter admin password"
+                required
+                autocomplete="current-password"
+            >
+        </div>
+
+        <button type="submit" class="analyze-btn">
+            Login as Admin
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}
